@@ -9,23 +9,23 @@ on:
       - completed
     branches:
       - main
-
+      
+permissions:
+  contents: read
+  id-token: write
+      
 env:
   REGION: us-west-2
 
 jobs:
   deploy:
     name: Deploy
-    runs-on: 'ubuntu-latest'
-    environment: 'production'
-
-    permissions:
-      contents: 'read'
-      id-token: 'write'
+    runs-on: ubuntu-latest
+    environment: production
 
     steps:
-      - name: 'Checkout'
-        uses: 'actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332' # actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # actions/checkout@v4
 
       - name: Authenticate to aws
         uses: aws-actions/configure-aws-credentials@v5
@@ -42,7 +42,7 @@ jobs:
 
       # Deploy the Docker image to the GKE cluster
       - name: Deploy
-        run: |-
+        run: |
           aws eks update-kubeconfig --name interesting-blues-orca --region ${{ env.REGION }}
           
           kubectl --namespace dance-scorer rollout restart deployment/dance-scorer
